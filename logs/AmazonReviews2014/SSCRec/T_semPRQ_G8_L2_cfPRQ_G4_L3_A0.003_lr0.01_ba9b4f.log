@@ -1,0 +1,519 @@
+Sun 29 Mar 2026 20:30:36 INFO  Device: cuda
+Sun 29 Mar 2026 20:30:36 INFO  [DATASET] Amazon Reviews 2014 for category: Toys_and_Games
+Sun 29 Mar 2026 20:30:36 INFO  [DATASET] Reviews have been processed...
+Sun 29 Mar 2026 20:30:36 INFO  [DATASET] Metadata has been processed...
+Sun 29 Mar 2026 20:30:36 INFO  [Dataset] AmazonReviews2014
+	Number of users: 19413
+	Number of items: 11925
+	Number of interactions: 167597
+	Average item sequence length: 8.633235460773708
+Sun 29 Mar 2026 20:30:39 INFO  Loading faiss with AVX2 support.
+Sun 29 Mar 2026 20:30:39 INFO  Successfully loaded faiss with AVX2 support.
+Sun 29 Mar 2026 20:30:39 INFO  [TOKENIZER] Items for training: 11876 of 11924
+Sun 29 Mar 2026 20:30:39 INFO  [TOKENIZER] Loading final IDs from cache/AmazonReviews2014/Toys_and_Games/processed/text-embedding-3-large_PRQ_G8_L2_K256_cf_PRQ_G4_L3_K256.merged_ids...
+Sun 29 Mar 2026 20:31:17 INFO  SSCRec(
+  (gpt2): GPT2Model(
+    (wte): Embedding(7170, 448)
+    (wpe): Embedding(50, 448)
+    (drop): Dropout(p=0.5, inplace=False)
+    (h): ModuleList(
+      (0-1): 2 x GPT2Block(
+        (ln_1): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+        (attn): GPT2Attention(
+          (c_attn): Conv1D(nf=1344, nx=448)
+          (c_proj): Conv1D(nf=448, nx=448)
+          (attn_dropout): Dropout(p=0.5, inplace=False)
+          (resid_dropout): Dropout(p=0.0, inplace=False)
+        )
+        (ln_2): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+        (mlp): GPT2MLP(
+          (c_fc): Conv1D(nf=1024, nx=448)
+          (c_proj): Conv1D(nf=448, nx=1024)
+          (act): NewGELUActivation()
+          (dropout): Dropout(p=0.0, inplace=False)
+        )
+      )
+    )
+    (ln_f): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+  )
+  (pred_heads): Sequential(
+    (0): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (1): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (2): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (3): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (4): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (5): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (6): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (7): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (8): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (9): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (10): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (11): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (12): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (13): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (14): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (15): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (16): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (17): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (18): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (19): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (20): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (21): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (22): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (23): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (24): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (25): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (26): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (27): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+  )
+  (loss_fct): CrossEntropyLoss()
+  (fc1): Linear(in_features=448, out_features=448, bias=True)
+  (fc2): Linear(in_features=448, out_features=448, bias=True)
+)
+Sun 29 Mar 2026 20:31:17 INFO  #Embedding parameters: 3212160
+#Non-embedding parameters: 9508608
+#Total trainable parameters: 12720768
+
+Sun 29 Mar 2026 20:31:36 INFO  [Epoch 1] Train Loss: 5.85614554087321
+Sun 29 Mar 2026 20:31:52 INFO  [Epoch 1] Val Results: OrderedDict([('ndcg@5', 0.0014652322279289365), ('ndcg@10', 0.0017759460024535656), ('recall@5', 0.0031939006876200438), ('recall@10', 0.004224191419780254), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:31:53 INFO  [Epoch 1] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:32:13 INFO  [Epoch 2] Train Loss: 5.375545468823663
+Sun 29 Mar 2026 20:32:29 INFO  [Epoch 2] Val Results: OrderedDict([('ndcg@5', 0.002399176126345992), ('ndcg@10', 0.003588995896279812), ('recall@5', 0.004224191419780254), ('recall@10', 0.007984751835465431), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:32:29 INFO  [Epoch 2] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:32:50 INFO  [Epoch 3] Train Loss: 5.359201179153618
+Sun 29 Mar 2026 20:33:06 INFO  [Epoch 3] Val Results: OrderedDict([('ndcg@5', 0.0032194105442613363), ('ndcg@10', 0.004316525999456644), ('recall@5', 0.005099938251078129), ('recall@10', 0.008499897085130215), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:33:06 INFO  [Epoch 3] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:33:27 INFO  [Epoch 4] Train Loss: 5.325671755034348
+Sun 29 Mar 2026 20:33:44 INFO  [Epoch 4] Val Results: OrderedDict([('ndcg@5', 0.0019115271279588342), ('ndcg@10', 0.0028728730976581573), ('recall@5', 0.0034514733124524355), ('recall@10', 0.006439316086471081), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:34:04 INFO  [Epoch 5] Train Loss: 5.288892987130702
+Sun 29 Mar 2026 20:34:21 INFO  [Epoch 5] Val Results: OrderedDict([('ndcg@5', 0.006646353285759687), ('ndcg@10', 0.00859778095036745), ('recall@5', 0.010715021751821041), ('recall@10', 0.016793735325336456), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:34:21 INFO  [Epoch 5] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:34:42 INFO  [Epoch 6] Train Loss: 5.232962290445964
+Sun 29 Mar 2026 20:34:58 INFO  [Epoch 6] Val Results: OrderedDict([('ndcg@5', 0.00908459722995758), ('ndcg@10', 0.01162318978458643), ('recall@5', 0.013599835336208344), ('recall@10', 0.021481558680534363), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:34:58 INFO  [Epoch 6] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:35:19 INFO  [Epoch 7] Train Loss: 5.181564972318452
+Sun 29 Mar 2026 20:35:35 INFO  [Epoch 7] Val Results: OrderedDict([('ndcg@5', 0.01371825486421585), ('ndcg@10', 0.01838885061442852), ('recall@5', 0.021636100485920906), ('recall@10', 0.03606016933917999), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:35:36 INFO  [Epoch 7] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:35:56 INFO  [Epoch 8] Train Loss: 5.122246018771468
+Sun 29 Mar 2026 20:36:12 INFO  [Epoch 8] Val Results: OrderedDict([('ndcg@5', 0.017487509176135063), ('ndcg@10', 0.022848356515169144), ('recall@5', 0.028126932680606842), ('recall@10', 0.04486915469169617), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:36:13 INFO  [Epoch 8] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:36:33 INFO  [Epoch 9] Train Loss: 5.072699683836137
+Sun 29 Mar 2026 20:36:49 INFO  [Epoch 9] Val Results: OrderedDict([('ndcg@5', 0.02059585601091385), ('ndcg@10', 0.02685794048011303), ('recall@5', 0.033845044672489166), ('recall@10', 0.05336904898285866), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:36:49 INFO  [Epoch 9] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:37:10 INFO  [Epoch 10] Train Loss: 5.030221895239819
+Sun 29 Mar 2026 20:37:26 INFO  [Epoch 10] Val Results: OrderedDict([('ndcg@5', 0.025127435103058815), ('ndcg@10', 0.03233081474900246), ('recall@5', 0.039820730686187744), ('recall@10', 0.062332578003406525), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:37:26 INFO  [Epoch 10] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:37:47 INFO  [Epoch 11] Train Loss: 4.99458331075208
+Sun 29 Mar 2026 20:38:03 INFO  [Epoch 11] Val Results: OrderedDict([('ndcg@5', 0.028650427237153053), ('ndcg@10', 0.03628769889473915), ('recall@5', 0.0449206680059433), ('recall@10', 0.06882340461015701), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:38:03 INFO  [Epoch 11] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:38:24 INFO  [Epoch 12] Train Loss: 4.962098543671356
+Sun 29 Mar 2026 20:38:40 INFO  [Epoch 12] Val Results: OrderedDict([('ndcg@5', 0.030160240828990936), ('ndcg@10', 0.039520952850580215), ('recall@5', 0.04801153764128685), ('recall@10', 0.07722027599811554), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:38:41 INFO  [Epoch 12] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:39:02 INFO  [Epoch 13] Train Loss: 4.931730166248892
+Sun 29 Mar 2026 20:39:18 INFO  [Epoch 13] Val Results: OrderedDict([('ndcg@5', 0.03316955268383026), ('ndcg@10', 0.042901717126369476), ('recall@5', 0.0517720989882946), ('recall@10', 0.08211415261030197), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:39:18 INFO  [Epoch 13] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:39:31 INFO  [Epoch 14] Train Loss: 4.905553390239847
+Sun 29 Mar 2026 20:39:39 INFO  [Epoch 14] Val Results: OrderedDict([('ndcg@5', 0.03641817346215248), ('ndcg@10', 0.04611752927303314), ('recall@5', 0.056305378675460815), ('recall@10', 0.08654440194368362), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:39:40 INFO  [Epoch 14] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:39:51 INFO  [Epoch 15] Train Loss: 4.876523132981925
+Sun 29 Mar 2026 20:40:00 INFO  [Epoch 15] Val Results: OrderedDict([('ndcg@5', 0.03767591714859009), ('ndcg@10', 0.04793274402618408), ('recall@5', 0.05841747298836708), ('recall@10', 0.0903564840555191), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:40:00 INFO  [Epoch 15] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:40:11 INFO  [Epoch 16] Train Loss: 4.853475828280394
+Sun 29 Mar 2026 20:40:20 INFO  [Epoch 16] Val Results: OrderedDict([('ndcg@5', 0.04181775078177452), ('ndcg@10', 0.052353836596012115), ('recall@5', 0.06444467604160309), ('recall@10', 0.09731094539165497), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:40:20 INFO  [Epoch 16] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:40:31 INFO  [Epoch 17] Train Loss: 4.8282661657223755
+Sun 29 Mar 2026 20:40:40 INFO  [Epoch 17] Val Results: OrderedDict([('ndcg@5', 0.04229213297367096), ('ndcg@10', 0.05358957126736641), ('recall@5', 0.06459921598434448), ('recall@10', 0.09973212331533432), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:40:40 INFO  [Epoch 17] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:40:51 INFO  [Epoch 18] Train Loss: 4.803615882478911
+Sun 29 Mar 2026 20:41:00 INFO  [Epoch 18] Val Results: OrderedDict([('ndcg@5', 0.045372746884822845), ('ndcg@10', 0.056322626769542694), ('recall@5', 0.06851432472467422), ('recall@10', 0.10251390933990479), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:41:00 INFO  [Epoch 18] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:41:12 INFO  [Epoch 19] Train Loss: 4.779385983258829
+Sun 29 Mar 2026 20:41:20 INFO  [Epoch 19] Val Results: OrderedDict([('ndcg@5', 0.046585746109485626), ('ndcg@10', 0.05800049006938934), ('recall@5', 0.07129610329866409), ('recall@10', 0.10673809796571732), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:41:21 INFO  [Epoch 19] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:41:32 INFO  [Epoch 20] Train Loss: 4.7540051251992415
+Sun 29 Mar 2026 20:41:41 INFO  [Epoch 20] Val Results: OrderedDict([('ndcg@5', 0.04801780357956886), ('ndcg@10', 0.05953264608979225), ('recall@5', 0.07227487862110138), ('recall@10', 0.10792293399572372), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:41:41 INFO  [Epoch 20] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:41:52 INFO  [Epoch 21] Train Loss: 4.728286600661003
+Sun 29 Mar 2026 20:42:01 INFO  [Epoch 21] Val Results: OrderedDict([('ndcg@5', 0.049349669367074966), ('ndcg@10', 0.06053999066352844), ('recall@5', 0.07510817795991898), ('recall@10', 0.10982897132635117), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:42:01 INFO  [Epoch 21] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:42:12 INFO  [Epoch 22] Train Loss: 4.70238270156685
+Sun 29 Mar 2026 20:42:21 INFO  [Epoch 22] Val Results: OrderedDict([('ndcg@5', 0.05056293308734894), ('ndcg@10', 0.062074966728687286), ('recall@5', 0.07639604061841965), ('recall@10', 0.11209560930728912), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:42:21 INFO  [Epoch 22] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:42:32 INFO  [Epoch 23] Train Loss: 4.677792105181464
+Sun 29 Mar 2026 20:42:41 INFO  [Epoch 23] Val Results: OrderedDict([('ndcg@5', 0.051797039806842804), ('ndcg@10', 0.06352081149816513), ('recall@5', 0.07685967534780502), ('recall@10', 0.1133834719657898), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:42:41 INFO  [Epoch 23] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:42:52 INFO  [Epoch 24] Train Loss: 4.651495884204733
+Sun 29 Mar 2026 20:43:01 INFO  [Epoch 24] Val Results: OrderedDict([('ndcg@5', 0.053280383348464966), ('ndcg@10', 0.06509709358215332), ('recall@5', 0.07922933995723724), ('recall@10', 0.11585617065429688), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:43:02 INFO  [Epoch 24] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:43:13 INFO  [Epoch 25] Train Loss: 4.625535016772391
+Sun 29 Mar 2026 20:43:21 INFO  [Epoch 25] Val Results: OrderedDict([('ndcg@5', 0.05308470129966736), ('ndcg@10', 0.06465386599302292), ('recall@5', 0.07886873930692673), ('recall@10', 0.11487739533185959), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:43:33 INFO  [Epoch 26] Train Loss: 4.599051705722151
+Sun 29 Mar 2026 20:43:41 INFO  [Epoch 26] Val Results: OrderedDict([('ndcg@5', 0.0554242841899395), ('ndcg@10', 0.0668397843837738), ('recall@5', 0.08211415261030197), ('recall@10', 0.11765918135643005), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:43:42 INFO  [Epoch 26] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:43:53 INFO  [Epoch 27] Train Loss: 4.573169242376569
+Sun 29 Mar 2026 20:44:02 INFO  [Epoch 27] Val Results: OrderedDict([('ndcg@5', 0.05560418590903282), ('ndcg@10', 0.06753070652484894), ('recall@5', 0.0821656733751297), ('recall@10', 0.11905007064342499), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:44:02 INFO  [Epoch 27] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:44:13 INFO  [Epoch 28] Train Loss: 4.545166766506502
+Sun 29 Mar 2026 20:44:22 INFO  [Epoch 28] Val Results: OrderedDict([('ndcg@5', 0.05563143268227577), ('ndcg@10', 0.06748750805854797), ('recall@5', 0.08170203864574432), ('recall@10', 0.11848340928554535), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:44:33 INFO  [Epoch 29] Train Loss: 4.520719884455889
+Sun 29 Mar 2026 20:44:42 INFO  [Epoch 29] Val Results: OrderedDict([('ndcg@5', 0.05651421472430229), ('ndcg@10', 0.06807638704776764), ('recall@5', 0.08355656266212463), ('recall@10', 0.11946219205856323), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:44:42 INFO  [Epoch 29] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:44:53 INFO  [Epoch 30] Train Loss: 4.4903281474935595
+Sun 29 Mar 2026 20:45:02 INFO  [Epoch 30] Val Results: OrderedDict([('ndcg@5', 0.05756181851029396), ('ndcg@10', 0.06938663125038147), ('recall@5', 0.08474139869213104), ('recall@10', 0.1214197427034378), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:45:02 INFO  [Epoch 30] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:45:13 INFO  [Epoch 31] Train Loss: 4.462819236448442
+Sun 29 Mar 2026 20:45:22 INFO  [Epoch 31] Val Results: OrderedDict([('ndcg@5', 0.05778154730796814), ('ndcg@10', 0.0696897879242897), ('recall@5', 0.08489593863487244), ('recall@10', 0.12188336998224258), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:45:23 INFO  [Epoch 31] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:45:34 INFO  [Epoch 32] Train Loss: 4.433585819156691
+Sun 29 Mar 2026 20:45:42 INFO  [Epoch 32] Val Results: OrderedDict([('ndcg@5', 0.05875179171562195), ('ndcg@10', 0.07011833786964417), ('recall@5', 0.08628683537244797), ('recall@10', 0.12152276933193207), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:45:43 INFO  [Epoch 32] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:45:54 INFO  [Epoch 33] Train Loss: 4.407819863023429
+Sun 29 Mar 2026 20:46:02 INFO  [Epoch 33] Val Results: OrderedDict([('ndcg@5', 0.05869298800826073), ('ndcg@10', 0.06973958760499954), ('recall@5', 0.08602926135063171), ('recall@10', 0.12044096738100052), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:46:15 INFO  [Epoch 34] Train Loss: 4.375891416922383
+Sun 29 Mar 2026 20:46:27 INFO  [Epoch 34] Val Results: OrderedDict([('ndcg@5', 0.05949483811855316), ('ndcg@10', 0.07183154672384262), ('recall@5', 0.08561714738607407), ('recall@10', 0.12399546802043915), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:46:27 INFO  [Epoch 34] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:46:41 INFO  [Epoch 35] Train Loss: 4.347152797655127
+Sun 29 Mar 2026 20:46:50 INFO  [Epoch 35] Val Results: OrderedDict([('ndcg@5', 0.06002388149499893), ('ndcg@10', 0.07119095325469971), ('recall@5', 0.08705954998731613), ('recall@10', 0.12178034335374832), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:47:01 INFO  [Epoch 36] Train Loss: 4.322218001573935
+Sun 29 Mar 2026 20:47:11 INFO  [Epoch 36] Val Results: OrderedDict([('ndcg@5', 0.05957157164812088), ('ndcg@10', 0.07129405438899994), ('recall@5', 0.08654440194368362), ('recall@10', 0.12270760536193848), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:47:23 INFO  [Epoch 37] Train Loss: 4.291093585134923
+Sun 29 Mar 2026 20:47:32 INFO  [Epoch 37] Val Results: OrderedDict([('ndcg@5', 0.060232311487197876), ('ndcg@10', 0.07197260856628418), ('recall@5', 0.08675046265125275), ('recall@10', 0.12322274595499039), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:47:32 INFO  [Epoch 37] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:47:44 INFO  [Epoch 38] Train Loss: 4.2617810731646655
+Sun 29 Mar 2026 20:47:53 INFO  [Epoch 38] Val Results: OrderedDict([('ndcg@5', 0.06038296967744827), ('ndcg@10', 0.07228773832321167), ('recall@5', 0.08644137531518936), ('recall@10', 0.12322274595499039), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:47:53 INFO  [Epoch 38] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:48:05 INFO  [Epoch 39] Train Loss: 4.2347803554315675
+Sun 29 Mar 2026 20:48:16 INFO  [Epoch 39] Val Results: OrderedDict([('ndcg@5', 0.06106510013341904), ('ndcg@10', 0.07257769256830215), ('recall@5', 0.08798681199550629), ('recall@10', 0.12363486737012863), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:48:16 INFO  [Epoch 39] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:48:36 INFO  [Epoch 40] Train Loss: 4.205248460002329
+Sun 29 Mar 2026 20:48:51 INFO  [Epoch 40] Val Results: OrderedDict([('ndcg@5', 0.061136387288570404), ('ndcg@10', 0.07255467772483826), ('recall@5', 0.08747166395187378), ('recall@10', 0.122913658618927), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:49:08 INFO  [Epoch 41] Train Loss: 4.179273210722824
+Sun 29 Mar 2026 20:49:18 INFO  [Epoch 41] Val Results: OrderedDict([('ndcg@5', 0.06124453619122505), ('ndcg@10', 0.07313108444213867), ('recall@5', 0.08824438601732254), ('recall@10', 0.1250772774219513), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:49:18 INFO  [Epoch 41] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:49:39 INFO  [Epoch 42] Train Loss: 4.150874332449902
+Sun 29 Mar 2026 20:49:55 INFO  [Epoch 42] Val Results: OrderedDict([('ndcg@5', 0.06092749908566475), ('ndcg@10', 0.07268465310335159), ('recall@5', 0.08747166395187378), ('recall@10', 0.12394395470619202), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:50:09 INFO  [Epoch 43] Train Loss: 4.124421007331761
+Sun 29 Mar 2026 20:50:22 INFO  [Epoch 43] Val Results: OrderedDict([('ndcg@5', 0.06139753758907318), ('ndcg@10', 0.07317592948675156), ('recall@5', 0.08747166395187378), ('recall@10', 0.12399546802043915), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:50:22 INFO  [Epoch 43] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:50:43 INFO  [Epoch 44] Train Loss: 4.0973789856351654
+Sun 29 Mar 2026 20:50:58 INFO  [Epoch 44] Val Results: OrderedDict([('ndcg@5', 0.06115579977631569), ('ndcg@10', 0.07296357303857803), ('recall@5', 0.08808983862400055), ('recall@10', 0.12471666932106018), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:51:09 INFO  [Epoch 45] Train Loss: 4.072638489734167
+Sun 29 Mar 2026 20:51:25 INFO  [Epoch 45] Val Results: OrderedDict([('ndcg@5', 0.06130985915660858), ('ndcg@10', 0.07284127920866013), ('recall@5', 0.08860498666763306), ('recall@10', 0.12430455535650253), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:51:46 INFO  [Epoch 46] Train Loss: 4.044524507961054
+Sun 29 Mar 2026 20:52:02 INFO  [Epoch 46] Val Results: OrderedDict([('ndcg@5', 0.060729000717401505), ('ndcg@10', 0.07269499450922012), ('recall@5', 0.08726561069488525), ('recall@10', 0.12430455535650253), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:52:23 INFO  [Epoch 47] Train Loss: 4.023419287012912
+Sun 29 Mar 2026 20:52:38 INFO  [Epoch 47] Val Results: OrderedDict([('ndcg@5', 0.061861708760261536), ('ndcg@10', 0.07361152023077011), ('recall@5', 0.08870801329612732), ('recall@10', 0.1250772774219513), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:52:38 INFO  [Epoch 47] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:52:50 INFO  [Epoch 48] Train Loss: 3.9951885020595856
+Sun 29 Mar 2026 20:53:06 INFO  [Epoch 48] Val Results: OrderedDict([('ndcg@5', 0.06132939085364342), ('ndcg@10', 0.07311825454235077), ('recall@5', 0.08778075128793716), ('recall@10', 0.1244075819849968), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:53:27 INFO  [Epoch 49] Train Loss: 3.971545139948527
+Sun 29 Mar 2026 20:53:38 INFO  [Epoch 49] Val Results: OrderedDict([('ndcg@5', 0.06223878636956215), ('ndcg@10', 0.07364895194768906), ('recall@5', 0.0883474126458168), ('recall@10', 0.12384092062711716), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:53:39 INFO  [Epoch 49] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:53:54 INFO  [Epoch 50] Train Loss: 3.9516980045143213
+Sun 29 Mar 2026 20:54:10 INFO  [Epoch 50] Val Results: OrderedDict([('ndcg@5', 0.06230137497186661), ('ndcg@10', 0.07349522411823273), ('recall@5', 0.08927467465400696), ('recall@10', 0.12404698133468628), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:54:31 INFO  [Epoch 51] Train Loss: 3.928781904023269
+Sun 29 Mar 2026 20:54:40 INFO  [Epoch 51] Val Results: OrderedDict([('ndcg@5', 0.0631282702088356), ('ndcg@10', 0.07428750395774841), ('recall@5', 0.09076859802007675), ('recall@10', 0.12548938393592834), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:54:41 INFO  [Epoch 51] Saved model checkpoint to ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 20:54:59 INFO  [Epoch 52] Train Loss: 3.909751242604749
+Sun 29 Mar 2026 20:55:15 INFO  [Epoch 52] Val Results: OrderedDict([('ndcg@5', 0.06119883060455322), ('ndcg@10', 0.07309077680110931), ('recall@5', 0.08675046265125275), ('recall@10', 0.12363486737012863), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:55:33 INFO  [Epoch 53] Train Loss: 3.888406402763279
+Sun 29 Mar 2026 20:55:42 INFO  [Epoch 53] Val Results: OrderedDict([('ndcg@5', 0.061508309096097946), ('ndcg@10', 0.07292704284191132), ('recall@5', 0.08793529868125916), ('recall@10', 0.12337729334831238), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:56:03 INFO  [Epoch 54] Train Loss: 3.863165362127896
+Sun 29 Mar 2026 20:56:19 INFO  [Epoch 54] Val Results: OrderedDict([('ndcg@5', 0.06187151372432709), ('ndcg@10', 0.0734422504901886), ('recall@5', 0.08793529868125916), ('recall@10', 0.12378940731287003), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:56:40 INFO  [Epoch 55] Train Loss: 3.848844772097708
+Sun 29 Mar 2026 20:56:56 INFO  [Epoch 55] Val Results: OrderedDict([('ndcg@5', 0.061293188482522964), ('ndcg@10', 0.07281295955181122), ('recall@5', 0.08659592270851135), ('recall@10', 0.12245003134012222), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:57:17 INFO  [Epoch 56] Train Loss: 3.828539168697664
+Sun 29 Mar 2026 20:57:33 INFO  [Epoch 56] Val Results: OrderedDict([('ndcg@5', 0.06138432025909424), ('ndcg@10', 0.07266876101493835), ('recall@5', 0.08664743602275848), ('recall@10', 0.1215742826461792), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:57:54 INFO  [Epoch 57] Train Loss: 3.807481373863659
+Sun 29 Mar 2026 20:58:10 INFO  [Epoch 57] Val Results: OrderedDict([('ndcg@5', 0.06143674626946449), ('ndcg@10', 0.07268846035003662), ('recall@5', 0.08803832530975342), ('recall@10', 0.12306820601224899), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:58:31 INFO  [Epoch 58] Train Loss: 3.7885834540443857
+Sun 29 Mar 2026 20:58:47 INFO  [Epoch 58] Val Results: OrderedDict([('ndcg@5', 0.06194440647959709), ('ndcg@10', 0.07272941619157791), ('recall@5', 0.08845044672489166), ('recall@10', 0.12193488329648972), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:59:08 INFO  [Epoch 59] Train Loss: 3.772614714743077
+Sun 29 Mar 2026 20:59:24 INFO  [Epoch 59] Val Results: OrderedDict([('ndcg@5', 0.06122211739420891), ('ndcg@10', 0.07244465500116348), ('recall@5', 0.0876777246594429), ('recall@10', 0.12255305796861649), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 20:59:45 INFO  [Epoch 60] Train Loss: 3.754442889114906
+Sun 29 Mar 2026 21:00:01 INFO  [Epoch 60] Val Results: OrderedDict([('ndcg@5', 0.061507076025009155), ('ndcg@10', 0.07268489897251129), ('recall@5', 0.08762621134519577), ('recall@10', 0.12250154465436935), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:00:16 INFO  [Epoch 61] Train Loss: 3.7382399158916253
+Sun 29 Mar 2026 21:00:27 INFO  [Epoch 61] Val Results: OrderedDict([('ndcg@5', 0.06193779408931732), ('ndcg@10', 0.0728614404797554), ('recall@5', 0.08829589933156967), ('recall@10', 0.1222439706325531), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:00:49 INFO  [Epoch 62] Train Loss: 3.720312773496255
+Sun 29 Mar 2026 21:01:05 INFO  [Epoch 62] Val Results: OrderedDict([('ndcg@5', 0.06066078320145607), ('ndcg@10', 0.07211665064096451), ('recall@5', 0.08649288862943649), ('recall@10', 0.12198639661073685), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:01:26 INFO  [Epoch 63] Train Loss: 3.7045045693715415
+Sun 29 Mar 2026 21:01:42 INFO  [Epoch 63] Val Results: OrderedDict([('ndcg@5', 0.061689261347055435), ('ndcg@10', 0.07293792068958282), ('recall@5', 0.08721409738063812), ('recall@10', 0.12229548394680023), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:02:03 INFO  [Epoch 64] Train Loss: 3.6953647876607962
+Sun 29 Mar 2026 21:02:19 INFO  [Epoch 64] Val Results: OrderedDict([('ndcg@5', 0.061810873448848724), ('ndcg@10', 0.07269430160522461), ('recall@5', 0.0876777246594429), ('recall@10', 0.12147125601768494), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:02:40 INFO  [Epoch 65] Train Loss: 3.6766454022506188
+Sun 29 Mar 2026 21:02:56 INFO  [Epoch 65] Val Results: OrderedDict([('ndcg@5', 0.06150702014565468), ('ndcg@10', 0.07269258052110672), ('recall@5', 0.08664743602275848), ('recall@10', 0.1214197427034378), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:03:17 INFO  [Epoch 66] Train Loss: 3.662285303247386
+Sun 29 Mar 2026 21:03:33 INFO  [Epoch 66] Val Results: OrderedDict([('ndcg@5', 0.061280861496925354), ('ndcg@10', 0.07263407111167908), ('recall@5', 0.08721409738063812), ('recall@10', 0.12260457128286362), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:03:54 INFO  [Epoch 67] Train Loss: 3.6511295198024003
+Sun 29 Mar 2026 21:04:14 INFO  [Epoch 67] Val Results: OrderedDict([('ndcg@5', 0.06151355803012848), ('ndcg@10', 0.0725286453962326), ('recall@5', 0.08721409738063812), ('recall@10', 0.12126519531011581), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:04:37 INFO  [Epoch 68] Train Loss: 3.6308473499341942
+Sun 29 Mar 2026 21:04:53 INFO  [Epoch 68] Val Results: OrderedDict([('ndcg@5', 0.061170853674411774), ('ndcg@10', 0.07214780896902084), ('recall@5', 0.08742015063762665), ('recall@10', 0.12152276933193207), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:05:14 INFO  [Epoch 69] Train Loss: 3.6183394070329338
+Sun 29 Mar 2026 21:05:30 INFO  [Epoch 69] Val Results: OrderedDict([('ndcg@5', 0.0612015463411808), ('ndcg@10', 0.0723821148276329), ('recall@5', 0.087008036673069), ('recall@10', 0.1215742826461792), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:05:43 INFO  [Epoch 70] Train Loss: 3.6100060912384384
+Sun 29 Mar 2026 21:05:56 INFO  [Epoch 70] Val Results: OrderedDict([('ndcg@5', 0.060233499854803085), ('ndcg@10', 0.07133100926876068), ('recall@5', 0.08505048602819443), ('recall@10', 0.11951370537281036), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:06:16 INFO  [Epoch 71] Train Loss: 3.5957437301504203
+Sun 29 Mar 2026 21:06:32 INFO  [Epoch 71] Val Results: OrderedDict([('ndcg@5', 0.060823023319244385), ('ndcg@10', 0.07216958701610565), ('recall@5', 0.08582320064306259), ('recall@10', 0.12116216868162155), ('n_visited_items', 11923.9990234375)])
+Sun 29 Mar 2026 21:06:32 INFO  Early stopping at epoch 71
+Sun 29 Mar 2026 21:06:32 INFO  Best epoch: 51, Best val score: 0.07428750395774841
+Sun 29 Mar 2026 21:06:32 INFO  Loaded best model checkpoint from ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Sun 29 Mar 2026 21:06:32 INFO  Building item-item similarity matrix...
+Sun 29 Mar 2026 21:06:32 INFO  Graph initialized.
+Sun 29 Mar 2026 21:07:53 INFO  Test Results: OrderedDict([('ndcg@5', 0.049129240214824677), ('ndcg@10', 0.05909392237663269), ('recall@5', 0.07109005004167557), ('recall@10', 0.10215330868959427), ('n_visited_items', 4899.384765625)])
+
+
+
+Tue 31 Mar 2026 16:02:27 INFO  Log file: /media/cbl123/data2/syf/SSCRec/logs/AmazonReviews2014/SSCRec/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.log
+Tue 31 Mar 2026 16:02:27 INFO  ================================================================================
+Tue 31 Mar 2026 16:02:27 INFO  EVAL-ONLY MODE | checkpoint: ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Tue 31 Mar 2026 16:02:27 INFO  ================================================================================
+Tue 31 Mar 2026 16:02:27 INFO  Device: cuda
+Tue 31 Mar 2026 16:02:27 INFO  [DATASET] Amazon Reviews 2014 for category: Toys_and_Games
+Tue 31 Mar 2026 16:02:27 INFO  [DATASET] Reviews have been processed...
+Tue 31 Mar 2026 16:02:27 INFO  [DATASET] Metadata has been processed...
+Tue 31 Mar 2026 16:02:27 INFO  [Dataset] AmazonReviews2014
+	Number of users: 19413
+	Number of items: 11925
+	Number of interactions: 167597
+	Average item sequence length: 8.633235460773708
+Tue 31 Mar 2026 16:02:29 INFO  Loading faiss with AVX2 support.
+Tue 31 Mar 2026 16:02:29 INFO  Successfully loaded faiss with AVX2 support.
+Tue 31 Mar 2026 16:02:29 INFO  [TOKENIZER] Items for training: 11876 of 11924
+Tue 31 Mar 2026 16:02:29 INFO  [TOKENIZER] Loading final IDs from cache/AmazonReviews2014/Toys_and_Games/processed/text-embedding-3-large_PRQ_G8_L2_K256_cf_PRQ_G4_L3_K256.merged_ids...
+Tue 31 Mar 2026 16:03:06 INFO  Loaded model checkpoint from ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Tue 31 Mar 2026 16:03:06 INFO  SSCRec(
+  (gpt2): GPT2Model(
+    (wte): Embedding(7170, 448)
+    (wpe): Embedding(50, 448)
+    (drop): Dropout(p=0.5, inplace=False)
+    (h): ModuleList(
+      (0-1): 2 x GPT2Block(
+        (ln_1): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+        (attn): GPT2Attention(
+          (c_attn): Conv1D(nf=1344, nx=448)
+          (c_proj): Conv1D(nf=448, nx=448)
+          (attn_dropout): Dropout(p=0.5, inplace=False)
+          (resid_dropout): Dropout(p=0.0, inplace=False)
+        )
+        (ln_2): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+        (mlp): GPT2MLP(
+          (c_fc): Conv1D(nf=1024, nx=448)
+          (c_proj): Conv1D(nf=448, nx=1024)
+          (act): NewGELUActivation()
+          (dropout): Dropout(p=0.0, inplace=False)
+        )
+      )
+    )
+    (ln_f): LayerNorm((448,), eps=1e-12, elementwise_affine=True)
+  )
+  (pred_heads): Sequential(
+    (0): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (1): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (2): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (3): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (4): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (5): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (6): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (7): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (8): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (9): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (10): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (11): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (12): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (13): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (14): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (15): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (16): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (17): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (18): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (19): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (20): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (21): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (22): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (23): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (24): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (25): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (26): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+    (27): ResBlock(
+      (linear): Linear(in_features=448, out_features=448, bias=True)
+      (act): SiLU()
+    )
+  )
+  (loss_fct): CrossEntropyLoss()
+  (fc1): Linear(in_features=448, out_features=448, bias=True)
+  (fc2): Linear(in_features=448, out_features=448, bias=True)
+)
+Tue 31 Mar 2026 16:03:06 INFO  #Embedding parameters: 3212160
+#Non-embedding parameters: 9508608
+#Total trainable parameters: 12720768
+
+Tue 31 Mar 2026 16:03:06 INFO  do_eval=True, skip training and directly evaluate ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Tue 31 Mar 2026 16:03:06 INFO  Loaded model checkpoint from ckpt/T_semPRQ_G8_L2_cfPRQ_G4_L3_A0.003_lr0.01_ba9b4f.pth
+Tue 31 Mar 2026 16:03:06 INFO  Building item-item similarity matrix...
+Tue 31 Mar 2026 16:03:07 INFO  Graph initialized.
+Tue 31 Mar 2026 16:04:51 INFO  Test Results: OrderedDict([('ndcg@5', 0.049129240214824677), ('ndcg@10', 0.05909392237663269), ('recall@5', 0.07109005004167557), ('recall@10', 0.10215330868959427), ('n_visited_items', 4899.384765625)])
